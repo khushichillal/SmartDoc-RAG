@@ -74,7 +74,7 @@ def generate_answer(api_key: str, question: str, retrieved: list[dict]) -> str:
         f"Question: {question}"
     )
     response = client.models.generate_content(
-        model="gemini-2.5-flash",
+        model="gemini-3.5-flash-lite",
         contents=prompt,
     )
     return response.text
@@ -124,3 +124,4 @@ if uploaded_pdf is not None:
                 for item in top_chunks:
                     st.markdown(f"**Page {item['page']}**")
                     st.write(item["text"])
+    
